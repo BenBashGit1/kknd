@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KKnD: Wasteland Command</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23140c08'/><text x='16' y='22' text-anchor='middle' font-size='14' fill='%23d4a24a' font-family='serif'>K</text></svg>" />
+    <script type="module" crossorigin src="./assets/index-CwfpOwQi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BraTnFXM.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <aside id="sidebar" class="hidden">
+        <div class="side-brand">
+          <div class="side-logo">KKnD</div>
+          <div class="side-sub">WASTELAND COMMAND</div>
+        </div>
+        <canvas id="minimap" width="196" height="148"></canvas>
+        <div class="readout">
+          <div><span>CREDITS</span><strong id="credits">0</strong></div>
+          <div><span>TECH</span><strong id="tech">T1</strong></div>
+          <div><span>OIL</span><strong id="oilflow">0</strong></div>
+        </div>
+        <div class="tabs" id="tabs">
+          <button data-tab="buildings" class="active">BLDG</button>
+          <button data-tab="infantry">INF</button>
+          <button data-tab="vehicles">VEH</button>
+          <button data-tab="defenses">DEF</button>
+        </div>
+        <div id="build-grid" class="build-grid"></div>
+        <div class="side-actions">
+          <button id="btn-repair">REPAIR</button>
+          <button id="btn-sell">SELL</button>
+          <button id="btn-upgrade">TECH UP</button>
+        </div>
+        <div id="sel-info" class="sel-info">No selection</div>
+        <div class="side-foot">ESC pause · A attack-move · S stop</div>
+      </aside>
+
+      <section id="title" class="screen">
+        <div class="title-plate">
+          <div class="eyebrow">POST-APOCALYPTIC REAL-TIME STRATEGY</div>
+          <h1>KKnD</h1>
+          <h2>WASTELAND COMMAND</h2>
+          <p class="tagline">Krush. Harvest. Annihilate. The oil belongs to whoever can hold it.</p>
+
+          <div class="pick-row">
+            <button class="faction-card survivors selected" data-faction="survivors">
+              <div class="fc-kicker">FACTION</div>
+              <div class="fc-name">SURVIVORS</div>
+              <div class="fc-desc">Underground military remnants. Steel, khaki, and disciplined firepower.</div>
+            </button>
+            <button class="faction-card evolved" data-faction="evolved">
+              <div class="fc-kicker">FACTION</div>
+              <div class="fc-name">EVOLVED</div>
+              <div class="fc-desc">Mutants and war-beasts. Rust, bone, acid, and overwhelming savagery.</div>
+            </button>
+          </div>
+
+          <div class="opt-row">
+            <div class="opt-block">
+              <div class="opt-label">AI DIFFICULTY</div>
+              <div class="seg" id="diff-seg">
+                <button data-diff="easy">EASY</button>
+                <button data-diff="normal" class="active">NORMAL</button>
+                <button data-diff="brutal">BRUTAL</button>
+              </div>
+            </div>
+            <div class="opt-block">
+              <div class="opt-label">BATTLEFIELD</div>
+              <div class="seg" id="map-seg">
+                <button data-map="highway" class="active">SCORCHED HIGHWAY</button>
+                <button data-map="basin">OIL BASIN</button>
+                <button data-map="canyon">CANYON CHOKEPOINT</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-start" class="start-btn">DEPLOY TO WASTELAND</button>
+          <div class="help-line">LMB select · RMB order · A attack-move · S stop · Arrows / W-D / Shift+WASD / edge scroll · Ctrl+1-5 groups</div>
+        </div>
+      </section>
+
+      <section id="pause" class="screen hidden">
+        <div class="modal">
+          <h3>FIELD COMMAND PAUSED</h3>
+          <label class="slider-row">MASTER VOLUME <input id="vol-master" type="range" min="0" max="100" value="70" /></label>
+          <label class="slider-row">MUSIC <input id="vol-music" type="range" min="0" max="100" value="45" /></label>
+          <label class="check-row"><input id="chk-mute" type="checkbox" /> MUTE ALL</label>
+          <label class="check-row"><input id="chk-music" type="checkbox" checked /> INDUSTRIAL SYNTH LOOP</label>
+          <div class="modal-actions">
+            <button id="btn-resume">RESUME</button>
+            <button id="btn-quit">ABORT MISSION</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="end" class="screen hidden">
+        <div class="modal end-modal">
+          <div id="end-kicker" class="eyebrow">AFTER ACTION REPORT</div>
+          <h3 id="end-title">VICTORY</h3>
+          <div id="end-stats" class="end-stats"></div>
+          <div class="modal-actions">
+            <button id="btn-rematch">REMATCH</button>
+            <button id="btn-title">TITLE SCREEN</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
