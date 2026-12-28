@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KKnD: Wasteland Command</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23140c08'/><text x='16' y='22' text-anchor='middle' font-size='14' fill='%23d4a24a' font-family='serif'>K</text></svg>" />
-    <script type="module" crossorigin src="./assets/index-BQxNp-ao.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CoW2NdeL.css">
+    <script type="module" crossorigin src="./assets/index-rf-8h3ut.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-mU-9Sn5u.css">
   </head>
   <body>
     <div id="app">
@@ -18,7 +18,13 @@
           <div class="side-logo">KKnD</div>
           <div class="side-sub">WASTELAND COMMAND</div>
         </div>
-        <canvas id="minimap" width="196" height="132"></canvas>
+        <div class="mini-wrap">
+          <canvas id="minimap" width="168" height="126"></canvas>
+          <div class="zoom-btns">
+            <button id="btn-zoom-in" title="Zoom in">+</button>
+            <button id="btn-zoom-out" title="Zoom out">−</button>
+          </div>
+        </div>
         <div class="readout">
           <div><span>CREDITS</span><strong id="credits">0</strong></div>
           <div><span>TECH</span><strong id="tech">T1</strong></div>
@@ -87,7 +93,7 @@
             <button id="btn-start" class="start-btn">DEPLOY TO WASTELAND</button>
             <button id="btn-title-help" class="help-btn">HOW TO PLAY</button>
           </div>
-          <div class="help-line">LMB select · RMB order · A attack-move · S stop · H help · Arrows / W-D / Shift+WASD / edge scroll · Ctrl+1-5 groups</div>
+          <div class="help-line">LMB select · RMB order · A attack-move · S stop · H help · Wheel zoom · Arrows / WASD / middle-drag · Ctrl+1-5 groups</div>
         </div>
       </section>
 
@@ -97,6 +103,7 @@
           <label class="slider-row">MUSIC VOLUME <input id="vol-music" type="range" min="0" max="100" value="55" /></label>
           <label class="slider-row">SFX VOLUME <input id="vol-sfx" type="range" min="0" max="100" value="80" /></label>
           <label class="check-row"><input id="chk-mute" type="checkbox" /> MUTE ALL</label>
+          <label class="check-row"><input id="chk-edge" type="checkbox" /> EDGE SCROLL</label>
           <div class="modal-actions">
             <button id="btn-resume">RESUME</button>
             <button id="btn-pause-help">HOW TO PLAY</button>
@@ -132,7 +139,8 @@
               <li><strong>Right-click</strong> to move, or to attack an enemy under the cursor. Right-click with a producer selected sets its rally point.</li>
               <li><strong>A</strong> then click: attack-move. <strong>S</strong>: stop selected units.</li>
               <li><strong>Ctrl+1..5</strong> assign a control group. <strong>1..5</strong> recall it.</li>
-              <li>Camera: <strong>WASD</strong> / arrows, <strong>Shift+WASD</strong>, screen-edge scroll, or click the minimap.</li>
+              <li>Camera: <strong>WASD</strong> / arrows, <strong>Shift+WASD</strong>, <strong>middle-click drag</strong> or <strong>Shift+drag</strong>, or click/drag the minimap.</li>
+              <li>Zoom: <strong>mouse wheel</strong> over the battlefield, <strong>+</strong> / <strong>=</strong> and <strong>−</strong> keys, the <strong>+</strong> / <strong>−</strong> buttons beside the minimap, and <strong>0</strong> to reset. Close-up is about 0.55× and the wide overview is about 2.2×. Edge scroll is off by default and never runs over the sidebar; turn it on in Esc settings if you want it.</li>
               <li><strong>Repair</strong> and <strong>Sell</strong> on the sidebar, then click one of your buildings.</li>
               <li><strong>Esc</strong> pause and settings. <strong>H</strong> or <strong>HELP ?</strong> opens this manual and pauses the match.</li>
             </ul>
