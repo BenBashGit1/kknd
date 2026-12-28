@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KKnD: Wasteland Command</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23140c08'/><text x='16' y='22' text-anchor='middle' font-size='14' fill='%23d4a24a' font-family='serif'>K</text></svg>" />
-    <script type="module" crossorigin src="./assets/index-BChZ8qE_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CzXo43Si.css">
+    <script type="module" crossorigin src="./assets/index-BQxNp-ao.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CoW2NdeL.css">
   </head>
   <body>
     <div id="app">
@@ -18,7 +18,7 @@
           <div class="side-logo">KKnD</div>
           <div class="side-sub">WASTELAND COMMAND</div>
         </div>
-        <canvas id="minimap" width="196" height="148"></canvas>
+        <canvas id="minimap" width="196" height="132"></canvas>
         <div class="readout">
           <div><span>CREDITS</span><strong id="credits">0</strong></div>
           <div><span>TECH</span><strong id="tech">T1</strong></div>
@@ -36,8 +36,12 @@
           <button id="btn-sell">SELL</button>
           <button id="btn-upgrade">TECH UP</button>
         </div>
+        <div class="side-tools">
+          <button id="btn-help">HELP ?</button>
+          <button id="btn-mute">MUTE</button>
+        </div>
         <div id="sel-info" class="sel-info">No selection</div>
-        <div class="side-foot">ESC pause · A attack-move · S stop</div>
+        <div class="side-foot">ESC pause · H help · A attack-move · S stop</div>
       </aside>
 
       <section id="title" class="screen">
@@ -79,21 +83,85 @@
             </div>
           </div>
 
-          <button id="btn-start" class="start-btn">DEPLOY TO WASTELAND</button>
-          <div class="help-line">LMB select · RMB order · A attack-move · S stop · Arrows / W-D / Shift+WASD / edge scroll · Ctrl+1-5 groups</div>
+          <div class="title-actions">
+            <button id="btn-start" class="start-btn">DEPLOY TO WASTELAND</button>
+            <button id="btn-title-help" class="help-btn">HOW TO PLAY</button>
+          </div>
+          <div class="help-line">LMB select · RMB order · A attack-move · S stop · H help · Arrows / W-D / Shift+WASD / edge scroll · Ctrl+1-5 groups</div>
         </div>
       </section>
 
       <section id="pause" class="screen hidden">
         <div class="modal">
           <h3>FIELD COMMAND PAUSED</h3>
-          <label class="slider-row">MASTER VOLUME <input id="vol-master" type="range" min="0" max="100" value="70" /></label>
-          <label class="slider-row">MUSIC <input id="vol-music" type="range" min="0" max="100" value="45" /></label>
+          <label class="slider-row">MUSIC VOLUME <input id="vol-music" type="range" min="0" max="100" value="55" /></label>
+          <label class="slider-row">SFX VOLUME <input id="vol-sfx" type="range" min="0" max="100" value="80" /></label>
           <label class="check-row"><input id="chk-mute" type="checkbox" /> MUTE ALL</label>
-          <label class="check-row"><input id="chk-music" type="checkbox" checked /> INDUSTRIAL SYNTH LOOP</label>
           <div class="modal-actions">
             <button id="btn-resume">RESUME</button>
+            <button id="btn-pause-help">HOW TO PLAY</button>
             <button id="btn-quit">ABORT MISSION</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="help" class="screen hidden">
+        <div class="modal help-modal">
+          <div class="help-head">
+            <div>
+              <div class="eyebrow">FIELD MANUAL</div>
+              <h3>HOW TO PLAY</h3>
+            </div>
+            <button id="btn-help-close" class="help-close">CLOSE</button>
+          </div>
+          <div class="help-tabs" id="help-tabs">
+            <button data-help="basics" class="active">BASICS &amp; OIL</button>
+            <button data-help="controls">CONTROLS</button>
+            <button data-help="factions">FACTIONS &amp; UNITS</button>
+          </div>
+          <div class="help-body" id="help-basics">
+            <p>Claim the black <strong>Oil Patches</strong> by placing an <strong>Oil Derrick</strong> on them. Derricks pump crude into a local tank.</p>
+            <p><strong>Oil Tankers</strong> (Survivors) and <strong>Mutant Tankers</strong> (Evolved) haul that oil to your drop-off: Survivors use the <strong>Outpost</strong> or <strong>Power Station</strong>; Evolved use the <strong>Clan Hall</strong> or <strong>Wind Power</strong>. Each delivery pays credits.</p>
+            <p>Spend credits on buildings, units, repairs, and tech. Build a <strong>Research Lab</strong> or <strong>Alchemy Tent</strong>, then use <strong>TECH UP</strong>: T1 → T2 costs 700, T2 → T3 costs 1200. Higher tech unlocks heavier units and defenses.</p>
+            <p>Win by destroying <strong>every enemy building</strong>. Keep tankers alive, expand to more oil, and push when your army is ready.</p>
+          </div>
+          <div class="help-body hidden" id="help-controls">
+            <ul>
+              <li><strong>Left-click</strong> select a unit or building. <strong>Drag</strong> to box-select.</li>
+              <li><strong>Double-click</strong> a unit to select every visible unit of that type.</li>
+              <li><strong>Right-click</strong> to move, or to attack an enemy under the cursor. Right-click with a producer selected sets its rally point.</li>
+              <li><strong>A</strong> then click: attack-move. <strong>S</strong>: stop selected units.</li>
+              <li><strong>Ctrl+1..5</strong> assign a control group. <strong>1..5</strong> recall it.</li>
+              <li>Camera: <strong>WASD</strong> / arrows, <strong>Shift+WASD</strong>, screen-edge scroll, or click the minimap.</li>
+              <li><strong>Repair</strong> and <strong>Sell</strong> on the sidebar, then click one of your buildings.</li>
+              <li><strong>Esc</strong> pause and settings. <strong>H</strong> or <strong>HELP ?</strong> opens this manual and pauses the match.</li>
+            </ul>
+          </div>
+          <div class="help-body hidden" id="help-factions">
+            <div class="help-cols">
+              <div>
+                <h4 class="surv">SURVIVORS</h4>
+                <p>Outpost, Power Station, Barracks, Machine Shop, Research Lab, Oil Derrick. Defenses: MG Tower, Cannon Tower.</p>
+                <ul>
+                  <li><strong>Scout:</strong> Dirt Bike, ATV</li>
+                  <li><strong>Anti-infantry:</strong> Rifleman, Flamer, Sniper</li>
+                  <li><strong>Anti-armor:</strong> Anaconda Tank</li>
+                  <li><strong>Siege:</strong> Juggernaut</li>
+                  <li><strong>Economy:</strong> Oil Tanker</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="evol">EVOLVED</h4>
+                <p>Clan Hall, Wind Power, Mutant Pit, Beast Enclosure, Alchemy Tent, Oil Derrick. Defenses: Spike Turret, Acid Mortar.</p>
+                <ul>
+                  <li><strong>Scout:</strong> Berserker rush, Giant Scorpion</li>
+                  <li><strong>Anti-infantry:</strong> Berserker, Shotgunner, Rioter</li>
+                  <li><strong>Anti-armor:</strong> Giant Scorpion, War Beetle</li>
+                  <li><strong>Siege:</strong> Mastodon, Acid Mortar</li>
+                  <li><strong>Economy:</strong> Mutant Tanker</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
