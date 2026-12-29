@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KKnD: Wasteland Command</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23140c08'/><text x='16' y='22' text-anchor='middle' font-size='14' fill='%23d4a24a' font-family='serif'>K</text></svg>" />
-    <script type="module" crossorigin src="./assets/index-CH8HTZ_4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-mU-9Sn5u.css">
+    <title>Wasteland Command</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23140c08'/><text x='16' y='22' text-anchor='middle' font-size='14' fill='%23d4a24a' font-family='serif'>W</text></svg>" />
+    <script type="module" crossorigin src="./assets/index-Dlx9Ux3y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BCPv3b8N.css">
   </head>
   <body>
     <div id="app">
@@ -15,8 +15,8 @@
 
       <aside id="sidebar" class="hidden">
         <div class="side-brand">
-          <div class="side-logo">KKnD</div>
-          <div class="side-sub">WASTELAND COMMAND</div>
+          <div class="side-logo">WASTELAND</div>
+          <div class="side-sub">COMMAND</div>
         </div>
         <div class="mini-wrap">
           <canvas id="minimap" width="168" height="126"></canvas>
@@ -53,20 +53,20 @@
       <section id="title" class="screen">
         <div class="title-plate">
           <div class="eyebrow">POST-APOCALYPTIC REAL-TIME STRATEGY</div>
-          <h1>KKnD</h1>
-          <h2>WASTELAND COMMAND</h2>
-          <p class="tagline">Krush. Harvest. Annihilate. The oil belongs to whoever can hold it.</p>
+          <h1>WASTELAND COMMAND</h1>
+          <h2>HOLD THE OIL. COMMAND THE WASTE.</h2>
+          <p class="tagline">A desert war between bunker lines and clan warbands. The oil belongs to whoever can hold it.</p>
 
           <div class="pick-row">
             <button class="faction-card survivors selected" data-faction="survivors">
               <div class="fc-kicker">FACTION</div>
-              <div class="fc-name">SURVIVORS</div>
-              <div class="fc-desc">Underground military remnants. Steel, khaki, and disciplined firepower.</div>
+              <div class="fc-name">IRONCLAD REMNANT</div>
+              <div class="fc-desc">Bunker garrisons in steel blue and olive. Disciplined firepower and motor pools.</div>
             </button>
             <button class="faction-card evolved" data-faction="evolved">
               <div class="fc-kicker">FACTION</div>
-              <div class="fc-name">EVOLVED</div>
-              <div class="fc-desc">Mutants and war-beasts. Rust, bone, acid, and overwhelming savagery.</div>
+              <div class="fc-name">ASHBORN CLANS</div>
+              <div class="fc-desc">Mutant warbands in rust and bone. War lodges, beast pens, and savage charges.</div>
             </button>
           </div>
 
@@ -127,10 +127,10 @@
             <button data-help="factions">FACTIONS &amp; UNITS</button>
           </div>
           <div class="help-body" id="help-basics">
-            <p>Claim the black <strong>Oil Patches</strong> by placing an <strong>Oil Derrick</strong> on them. Derricks pump crude into a local tank.</p>
-            <p><strong>Oil Tankers</strong> (Survivors) and <strong>Mutant Tankers</strong> (Evolved) haul that oil to your drop-off: Survivors use the <strong>Outpost</strong> or <strong>Power Station</strong>; Evolved use the <strong>Clan Hall</strong> or <strong>Wind Power</strong>. Each delivery pays credits.</p>
-            <p>Spend credits on buildings, units, repairs, and tech. Build a <strong>Research Lab</strong> or <strong>Alchemy Tent</strong>, then use <strong>TECH UP</strong>: T1 → T2 costs 700, T2 → T3 costs 1200. Higher tech unlocks heavier units and defenses.</p>
-            <p>Win by destroying <strong>every enemy building</strong>. Keep tankers alive, expand to more oil, and push when your army is ready.</p>
+            <p>Claim the black <strong>Oil Patches</strong> by placing a <strong>Pump Rig</strong> on them. Rigs pump crude into a local tank.</p>
+            <p><strong>Fuel Haulers</strong> (Ironclad Remnant) and <strong>Sap Haulers</strong> (Ashborn Clans) haul that oil to your drop-off: Ironclad uses the <strong>Command Bunker</strong> or <strong>Generator Yard</strong>; Ashborn uses the <strong>War Lodge</strong> or <strong>Gale Totem</strong>. Each delivery pays credits.</p>
+            <p>Spend credits on buildings, units, repairs, and tech. Build a <strong>Signal Lab</strong> or <strong>Ash Still</strong>, then use <strong>TECH UP</strong>: T1 → T2 costs 700, T2 → T3 costs 1200. Higher tech unlocks heavier units and defenses.</p>
+            <p>Win by destroying <strong>every enemy building</strong>. Keep haulers alive, expand to more oil, and push when your army is ready.</p>
           </div>
           <div class="help-body hidden" id="help-controls">
             <ul>
@@ -141,6 +141,7 @@
               <li><strong>Ctrl+1..5</strong> assign a control group. <strong>1..5</strong> recall it.</li>
               <li>Camera: <strong>WASD</strong> / arrows, <strong>Shift+WASD</strong>, <strong>middle-click drag</strong> or <strong>Shift+drag</strong>, or click/drag the minimap.</li>
               <li>Zoom: <strong>mouse wheel</strong> over the battlefield, <strong>+</strong> / <strong>=</strong> and <strong>−</strong> keys, the <strong>+</strong> / <strong>−</strong> buttons beside the minimap, and <strong>0</strong> to reset. Close-up is about 0.55× and the wide overview is about 2.2×. Edge scroll is off by default and never runs over the sidebar; turn it on in Esc settings if you want it.</li>
+              <li>Buildings and towers: click a card to start construction. When it says <strong>READY</strong>, a green/red ghost follows the cursor. Left-click places it. Right-click or Esc cancels placement. Stay inside the green build-radius rings around your structures.</li>
               <li><strong>Repair</strong> and <strong>Sell</strong> on the sidebar, then click one of your buildings.</li>
               <li><strong>Esc</strong> pause and settings. <strong>H</strong> or <strong>HELP ?</strong> opens this manual and pauses the match.</li>
             </ul>
@@ -148,25 +149,25 @@
           <div class="help-body hidden" id="help-factions">
             <div class="help-cols">
               <div>
-                <h4 class="surv">SURVIVORS</h4>
-                <p>Outpost, Power Station, Barracks, Machine Shop, Research Lab, Oil Derrick. Defenses: MG Tower, Cannon Tower.</p>
+                <h4 class="surv">IRONCLAD REMNANT</h4>
+                <p>Command Bunker, Generator Yard, Muster Hall, Motor Pool, Signal Lab, Pump Rig. Defenses: Gun Nest, Howitzer Nest.</p>
                 <ul>
-                  <li><strong>Scout:</strong> Dirt Bike, ATV</li>
-                  <li><strong>Anti-infantry:</strong> Rifleman, Flamer, Sniper</li>
-                  <li><strong>Anti-armor:</strong> Anaconda Tank</li>
-                  <li><strong>Siege:</strong> Juggernaut</li>
-                  <li><strong>Economy:</strong> Oil Tanker</li>
+                  <li><strong>Scout:</strong> Sand Bike, Ridge Runner</li>
+                  <li><strong>Anti-infantry:</strong> Line Trooper, Torchbearer, Longshot</li>
+                  <li><strong>Anti-armor:</strong> Ironback Tank</li>
+                  <li><strong>Siege:</strong> Siege Crawler</li>
+                  <li><strong>Economy:</strong> Fuel Hauler</li>
                 </ul>
               </div>
               <div>
-                <h4 class="evol">EVOLVED</h4>
-                <p>Clan Hall, Wind Power, Mutant Pit, Beast Enclosure, Alchemy Tent, Oil Derrick. Defenses: Spike Turret, Acid Mortar.</p>
+                <h4 class="evol">ASHBORN CLANS</h4>
+                <p>War Lodge, Gale Totem, Brood Pit, Beast Pens, Ash Still, Pump Rig. Defenses: Bone Spire, Bile Mortar.</p>
                 <ul>
-                  <li><strong>Scout:</strong> Berserker rush, Giant Scorpion</li>
-                  <li><strong>Anti-infantry:</strong> Berserker, Shotgunner, Rioter</li>
-                  <li><strong>Anti-armor:</strong> Giant Scorpion, War Beetle</li>
-                  <li><strong>Siege:</strong> Mastodon, Acid Mortar</li>
-                  <li><strong>Economy:</strong> Mutant Tanker</li>
+                  <li><strong>Scout:</strong> Ash Raider rush, Rust Stalker</li>
+                  <li><strong>Anti-infantry:</strong> Ash Raider, Scatterbrute, Cinderbrute</li>
+                  <li><strong>Anti-armor:</strong> Rust Stalker, Thornback</li>
+                  <li><strong>Siege:</strong> Dust Behemoth, Bile Mortar</li>
+                  <li><strong>Economy:</strong> Sap Hauler</li>
                 </ul>
               </div>
             </div>
